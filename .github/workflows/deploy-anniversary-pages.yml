@@ -13,6 +13,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read
 
 concurrency:
   group: github-pages-anniversary
@@ -33,6 +34,7 @@ jobs:
 
       - name: Prepare anniversary website
         run: |
+          test -f chanchal-anniversary/index.html
           mkdir -p _site
           cp -a chanchal-anniversary/. _site/
           touch _site/.nojekyll
@@ -41,7 +43,10 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+          name: github-pages
 
       - name: Publish to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
